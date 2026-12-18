@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: Poppins, sans-serif; }
+  body { @apply bg-page text-ink dark:bg-dk-bg dark:text-dk-text antialiased transition-colors; }
+  ::selection { background: rgba(255, 106, 0, .2); color: #FF6A00; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: #D9D4CE; border-radius: 9999px; }
+  .dark ::-webkit-scrollbar-thumb { background: #3A332C; }
+}
+
+@layer components {
+  /* ID visual Forma: canto folha (TL e BR arredondados, TR e BL retos) */
+  .leaf { border-radius: 20px 0 20px 0; }
+  .leaf-md { border-radius: 14px 0 14px 0; }
+  .leaf-sm { border-radius: 10px 0 10px 0; }
+  .leaf-xs { border-radius: 7px 0 7px 0; }
+
+  .card { @apply leaf bg-card border border-line dark:bg-dk-card dark:border-dk-line; }
+  .glass { @apply bg-white/95 dark:bg-dk-card/95 backdrop-blur-xl border border-line dark:border-dk-line shadow-[0_12px_40px_-12px_rgba(0,0,0,.18)]; }
+  .title { @apply uppercase font-semibold tracking-[0.08em] text-[13px]; }
+  .h-page { @apply uppercase font-semibold tracking-[0.06em] text-xl sm:text-2xl; }
+  .field { @apply leaf-md w-full px-3.5 py-2.5 text-sm bg-white dark:bg-dk-soft border border-line dark:border-dk-line outline-none focus:border-brand transition-colors; }
+  .label { @apply text-[11px] uppercase tracking-[0.08em] font-semibold text-muted block mb-1.5; }
+  .btn { @apply leaf-md inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] transition-all active:scale-[.98] disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-hover shadow-[0_6px_18px_-6px_rgba(255,106,0,.6)]; }
+  .btn-soft { @apply btn bg-brand-soft text-brand hover:bg-brand hover:text-white dark:bg-brand/15; }
+  .btn-ghost { @apply btn border border-line dark:border-dk-line hover:border-brand hover:text-brand bg-card dark:bg-dk-card; }
+  .chip { @apply leaf-xs px-2.5 py-1 text-[11px] font-semibold; }
+  .badge { @apply leaf-xs min-w-[20px] px-1.5 py-0.5 text-[10px] font-bold text-center tabular-nums; }
+}
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@keyframes pop { from { opacity: 0; transform: scale(.96) translateY(-4px) } to { opacity: 1; transform: none } }
+.anim-in { animation: fadeUp .28s ease-out both; }
+.anim-pop { animation: pop .16s ease-out both; }
+
+/* Pattern da Forma: linhas concêntricas */
+.pattern-lines {
+  background-image: repeating-radial-gradient(circle at 85% 40%, rgba(255,255,255,.14) 0 1.5px, transparent 1.5px 26px);
+}
+
+input[type="range"] { -webkit-appearance: none; appearance: none; background: #E9E8E8; height: 6px; border-radius: 9999px; }
+.dark input[type="range"] { background: #2E2822; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 9px 0 9px 0; background: #FF6A00; border: 2px solid #fff; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 8px 0 8px 0; background: #FF6A00; border: 2px solid #fff; cursor: pointer; }
