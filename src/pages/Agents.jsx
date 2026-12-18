@@ -116,7 +116,7 @@ function Studio({ agentId, onBack }) {
 
   return (
     <div className="space-y-5">
-      <div className="card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 sticky top-[61px] z-10">
+      <div className="card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 sticky top-4 z-10">
         <div className="flex items-center gap-3">
           <button onClick={back} className="btn-ghost px-3 py-2"><ArrowLeft size={16} />Voltar</button>
           <Avatar name={d.name} color={d.color} size="w-10 h-10" />

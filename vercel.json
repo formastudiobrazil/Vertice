@@ -3,5 +3,6 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!api/|assets/).*)", "destination": "/index.html" }]
+  "cleanUrls": true,
+  "rewrites": [{ "source": "/app/:path*", "destination": "/app/index.html" }]
 }

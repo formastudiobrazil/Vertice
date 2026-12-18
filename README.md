@@ -21,9 +21,28 @@ git push -u origin main
 
 Alternativa via CLI: `npx vercel` (preview) e `npx vercel --prod`.
 
+## Páginas
+- `/` site institucional (landing), com botão **Entrar**
+- `/app` sistema (login + painel)
+
+## Login (obrigatório configurar na Vercel)
+Vercel > Settings > Environment Variables:
+
+| Variável | Exemplo |
+|---|---|
+| `VERTICE_USERS` | `felipe@formastudio.com.br:SenhaForte1:Felipe,joao@cliente.com:OutraSenha:João` |
+| `VERTICE_SECRET` | texto aleatório com 32+ caracteres |
+
+Formato de cada usuário: `email:senha:Nome`, separados por vírgula. Depois de salvar, faça Redeploy.
+Sessão dura 12 horas. Remover o usuário da lista derruba o acesso dele.
+Em `npm run dev` o login aceita qualquer e-mail e senha (não há /api local; use `npx vercel dev` para testar o login real).
+
 ## Estrutura
 ```
-api/health.js          função serverless (GET /api/health)
+index.html             site institucional (/)
+app/index.html         entrada do sistema (/app)
+api/login.js, me.js    autenticação (token assinado HMAC)
+api/health.js          GET /api/health
 src/data/defaults.js   dados de exemplo
 src/store.jsx          estado global + persistência (localStorage)
 src/lib/               utilitários, gráficos
