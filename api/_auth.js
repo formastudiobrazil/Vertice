@@ -5,7 +5,13 @@ import crypto from 'node:crypto'
 // Assinatura dos tokens: VERTICE_SECRET (texto longo e aleatório).
 const TTL = 1000 * 60 * 60 * 12 // 12 horas
 
+// Usuário de teste: só vale enquanto VERTICE_USERS NÃO estiver configurada na Vercel.
+// Senha guardada como hash SHA-256.
+const DEMO = { email: 'teste@formastudio.com.br', nome: 'Teste FormaStudio', hash: '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92' }
+const configured = () => !!String(process.env.VERTICE_USERS || '').trim()
+
 export function users() {
+  if (!configured()) return [DEMO]
   return String(process.env.VERTICE_USERS || '')
     .split(',')
     .map((r) => r.trim())
@@ -14,7 +20,7 @@ export function users() {
 }
 
 const secret = () => {
-  const s = process.env.VERTICE_SECRET
+  const s = process.env.VERTICE_SECRET || (configured() ? '' : 'vertice-modo-teste-sem-segredo-configurado')
   if (!s || s.length < 16) throw new Error('VERTICE_SECRET não configurado')
   return s
 }
@@ -24,6 +30,9 @@ export function safeEqual(a, b) {
   const x = Buffer.from(String(a)), y = Buffer.from(String(b))
   return x.length === y.length && crypto.timingSafeEqual(x, y)
 }
+
+export const checkPassword = (u, senha) =>
+  u.hash ? safeEqual(u.hash, crypto.createHash('sha256').update(String(senha)).digest('hex')) : safeEqual(u.senha, senha)
 
 export function issue(user) {
   const body = Buffer.from(JSON.stringify({ e: user.email, n: user.nome, x: Date.now() + TTL })).toString('base64url')

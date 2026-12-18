@@ -35,6 +35,7 @@ Vercel > Settings > Environment Variables:
 
 Formato de cada usuário: `email:senha:Nome`, separados por vírgula. Depois de salvar, faça Redeploy.
 Sessão dura 12 horas. Remover o usuário da lista derruba o acesso dele.
+Usuário de teste: `teste@formastudio.com.br` funciona enquanto `VERTICE_USERS` não for configurada. Ao configurar, ele deixa de existir.
 Em `npm run dev` o login aceita qualquer e-mail e senha (não há /api local; use `npx vercel dev` para testar o login real).
 
 ## Estrutura

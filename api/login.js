@@ -1,4 +1,4 @@
-import { issue, safeEqual, users } from './_auth.js'
+import { checkPassword, issue, users } from './_auth.js'
 
 const ERRO = 'E-mail ou senha incorretos.'
 const tentativas = new Map() // limite simples por IP (por instância)
@@ -14,7 +14,7 @@ export default async function handler(req, res) {
     const email = String(req.body?.email || '').trim().toLowerCase()
     const senha = String(req.body?.senha || '')
     const u = users().find((x) => x.email === email)
-    if (!u || !safeEqual(u.senha, senha)) {
+    if (!u || !checkPassword(u, senha)) {
       t.n++; tentativas.set(ip, t)
       await new Promise((r) => setTimeout(r, 400))
       return res.status(401).json({ error: ERRO })
