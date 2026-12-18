@@ -7,7 +7,7 @@ const Ctx = createContext(null)
 function load() {
   try {
     const raw = localStorage.getItem(KEY)
-    return raw ? JSON.parse(raw) : getDefaultState()
+    return raw ? { ...getDefaultState(), ...JSON.parse(raw) } : getDefaultState()
   } catch {
     return getDefaultState()
   }

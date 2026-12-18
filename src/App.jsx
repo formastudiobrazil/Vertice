@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { LayoutGrid, Bot, MessagesSquare, KanbanSquare, Sparkles, BarChart3, Radio, Moon, Sun, RotateCcw, Download, LogOut, LifeBuoy, Inbox } from 'lucide-react'
+import { LayoutGrid, Bot, MessagesSquare, KanbanSquare, Sparkles, BarChart3, Radio, Moon, Sun, RotateCcw, Download, LogOut, LifeBuoy, Inbox, Users, CreditCard, UserCircle, Gauge, Building2, Tags, Wallet } from 'lucide-react'
 import { useStore } from './store'
 import { useAuth } from './auth'
 import { Footer } from './components/Footer'
@@ -15,6 +15,13 @@ import TiBi from './pages/TiBi'
 import Channels from './pages/Channels'
 import Suporte, { useTickets } from './pages/Suporte'
 import Chamados from './pages/Chamados'
+import Equipe from './pages/Equipe'
+import Assinatura from './pages/Assinatura'
+import Perfil from './pages/Perfil'
+import MasterDash from './pages/master/MasterDash'
+import Empresas from './pages/master/Empresas'
+import Planos from './pages/master/Planos'
+import Financeiro from './pages/master/Financeiro'
 
 const TABS = [
   { id: 'overview', label: 'Visão geral', icon: LayoutGrid, C: Overview },
@@ -24,9 +31,17 @@ const TABS = [
   { id: 'copilot', label: 'Copiloto VÉRTICE', icon: Sparkles, C: Copilot },
   { id: 'tibi', label: 'T.I. e B.I.', icon: BarChart3, C: TiBi },
   { id: 'channels', label: 'Canais', icon: Radio, C: Channels },
-  { id: 'suporte', label: 'Suporte', icon: LifeBuoy, C: Suporte, bottom: true },
-  { id: 'chamados', label: 'Chamados', icon: Inbox, C: Chamados, master: true },
+  { id: 'equipe', label: 'Equipe', icon: Users, C: Equipe, grupo: 'conta' },
+  { id: 'assinatura', label: 'Assinatura', icon: CreditCard, C: Assinatura, grupo: 'conta' },
+  { id: 'perfil', label: 'Perfil', icon: UserCircle, C: Perfil, grupo: 'conta' },
+  { id: 'suporte', label: 'Suporte', icon: LifeBuoy, C: Suporte, grupo: 'base' },
+  { id: 'master', label: 'Dashboard master', icon: Gauge, C: MasterDash, grupo: 'master' },
+  { id: 'empresas', label: 'Empresas', icon: Building2, C: Empresas, grupo: 'master' },
+  { id: 'planos', label: 'Planos', icon: Tags, C: Planos, grupo: 'master' },
+  { id: 'financeiro', label: 'Financeiro', icon: Wallet, C: Financeiro, grupo: 'master' },
+  { id: 'chamados', label: 'Chamados', icon: Inbox, C: Chamados, grupo: 'master' },
 ]
+const NavItem = ({ t, tab, go, children }) => <button onClick={() => go(t.id)} className={cx('nav', t.id === tab && 'on')}><t.icon size={16} />{t.label}{children}</button>
 const fromHash = () => { const h = location.hash.slice(1); return TABS.some((t) => t.id === h) ? h : 'overview' }
 
 export default function App() {
@@ -61,21 +76,24 @@ function Painel({ user, logout }) {
 
   const go = (id) => { if (location.hash.slice(1) !== id) location.hash = id; setTab(id); setMenu(false); window.scrollTo(0, 0) }
   const badges = { agents: state.agents.length, unread: state.conversations.reduce((s, c) => s + (c.unread || 0), 0) }
-  const Cur = TABS.find((t) => t.id === tab && (!t.master || user.master)) || TABS[0]
+  const Cur = TABS.find((t) => t.id === tab && (t.grupo !== 'master' || user.master)) || TABS[0]
 
   return (
     <div className={cx('shell', menu && 'menu-open')}>
       <aside className="side" id="menu-lateral"><div className="side-in">
         <button onClick={() => go('overview')} className="logo-link text-left" aria-label="Início do painel"><Logo tagline={false} className="h-[60px]" /></button>
         <div className="side-lab">Hub comercial de agentes</div>
-        {TABS.filter((t) => !t.bottom && !t.master).map((t) => (
+        {TABS.filter((t) => !t.grupo).map((t) => (
           <button key={t.id} onClick={() => go(t.id)} className={cx('nav', t.id === tab && 'on')}>
             <t.icon size={16} />{t.label}
             {t.badge && badges[t.badge] > 0 && <span className={cx('nav-bdg', t.badge === 'agents' && 'soft')}>{badges[t.badge]}</span>}
           </button>
         ))}
+        <div className="side-lab" style={{ padding: '18px 14px 6px' }}>Minha conta</div>
+        {TABS.filter((t) => t.grupo === 'conta').map((t) => <NavItem key={t.id} t={t} tab={tab} go={go} />)}
         {user.master && <>
           <div className="side-lab" style={{ padding: '18px 14px 6px' }}>Equipe FormaStudio</div>
+          {TABS.filter((t) => t.grupo === 'master' && t.id !== 'chamados').map((t) => <NavItem key={t.id} t={t} tab={tab} go={go} />)}
           <ChamadosNav active={tab === 'chamados'} onClick={() => go('chamados')} />
         </>}
         <div style={{ flex: 1 }} />
@@ -97,7 +115,7 @@ function Painel({ user, logout }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
             <button type="button" className="ghost hide-sm" onClick={() => go('copilot')}><Sparkles size={13} />Copiloto</button>
             <button type="button" className="ghost" onClick={() => { exportLogsCSV(state.logs); toast('CSV exportado!', 'success') }}><Download size={13} />Exportar</button>
-            <div className="hd-user" style={{ fontSize: 12, color: '#6B6B70', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 220 }}>{user.nome || user.email}</div>
+            <div className="hd-user" style={{ fontSize: 12, color: '#6B6B70', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 220, cursor: 'pointer' }} onClick={() => go('perfil')}>{user.nome || user.email}</div>
           </div>
         </header>
 
