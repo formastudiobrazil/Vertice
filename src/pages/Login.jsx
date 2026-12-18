@@ -24,8 +24,9 @@ export default function Login() {
     <div className="min-h-screen flex flex-col bg-page relative overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
         {drifts.map((x, i) => (
-          <svg key={i} className="fm-drift" width={x.size} height={x.size} viewBox="4100 6620 8560 7770" style={{ left: x.left + '%', '--d': x.d + 's', '--t': x.t + 's', '--o': x.o }}>
-            <path fill="none" stroke="#FF6A00" strokeWidth="380" strokeLinejoin="round" d="M11419.23 6639.91l1215.96 0 -2090.22 5062.98c-211.21,511.6 -802.59,930.16 -1314.18,930.16l-1215.97 0 2090.22 -5062.98c211.22,-511.6 802.59,-930.16 1314.19,-930.16z" />
+          <svg key={i} className="fm-drift" width={x.size} height={x.size * 0.9} viewBox="4100 6620 8560 7770" style={{ left: x.left + '%', '--d': x.d + 's', '--t': x.t + 's', '--o': x.o }}>
+            <path fill="#FF6A00" d="M11419.23 6639.91l1215.96 0 -2090.22 5062.98c-211.21,511.6 -802.59,930.16 -1314.18,930.16l-1215.97 0 2090.22 -5062.98c211.22,-511.6 802.59,-930.16 1314.19,-930.16z" />
+            <path fill="#AB4700" d="M5337.26 8400.57l-1215.96 0 2090.23 5062.98c180.45,437.09 638.4,806.19 1087.01,904.47l716.27 -1734.97 -1363.35 -3302.32c-211.23,-511.6 -802.6,-930.16 -1314.2,-930.16z" />
           </svg>
         ))}
       </div>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Line } from 'react-chartjs-2'
 import { Logo } from '../components/ui'
+import patternV from '../assets/pattern-v.svg'
 import { useStore } from '../store'
 import { axis } from '../lib/charts'
 import { cx } from '../lib/utils'
@@ -48,7 +49,8 @@ export default function Overview({ go, dark }) {
   return (
     <div className="space-y-6">
       <div className="leaf relative overflow-hidden text-white p-6 sm:p-8 lg:p-10 bg-gradient-to-br from-brand to-[#FF8A33]">
-        <div className="absolute inset-0 pattern-lines pointer-events-none" />
+        {/* Pattern da VÉRTICE: contornos saindo do V (mobile: ancorado na direita) */}
+        <img src={patternV} alt="" aria-hidden="true" className="md:hidden absolute pointer-events-none opacity-[.22] max-w-none" style={{ width: 2950, right: -1475 + 40, top: '50%', transform: 'translateY(-50%)' }} />
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-2xl space-y-3">
             <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-white/85">Gestão comercial de alta performance</p>
@@ -59,8 +61,11 @@ export default function Overview({ go, dark }) {
               <button onClick={() => go('copilot')} className="btn bg-white/15 hover:bg-white/25 border border-white/35">Falar com o Copiloto</button>
             </div>
           </div>
-          <div className="hidden md:flex leaf items-center justify-center w-44 h-44 bg-white/15 border border-white/20 backdrop-blur shrink-0">
-            <Logo mark className="h-28 [&_path]:!fill-white [&_path:last-child]:!fill-white/70" />
+          <div className="hidden md:block relative w-44 h-44 shrink-0">
+            <img src={patternV} alt="" aria-hidden="true" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none pointer-events-none opacity-[.28]" style={{ width: 2950 }} />
+            <div className="relative w-full h-full flex items-center justify-center">
+              <Logo mark className="h-28 [&_path]:!fill-white drop-shadow-[0_6px_18px_rgba(120,40,0,.25)]" />
+            </div>
           </div>
         </div>
       </div>
