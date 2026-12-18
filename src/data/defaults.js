@@ -34,12 +34,12 @@ const fat = (n, mes, valor, status, venc) => ({ id: 'f' + n, ref: mes, valor, st
 export function getDefaultState() {
   return {
     plans: [
-      { id: 'start', nome: 'Start', preco: 1490, agentes: 2, conversas: 1500, usuarios: 3, ativo: true, desc: 'Para começar a responder rápido no WhatsApp e Instagram.' },
-      { id: 'growth', nome: 'Growth', preco: 2990, agentes: 5, conversas: 5000, usuarios: 10, ativo: true, destaque: true, desc: 'Hub completo com Copiloto, CRM e B.I. para escalar o comercial.' },
+      { id: 'start', nome: 'Start', preco: 289.9, agentes: 2, conversas: 1500, usuarios: 3, ativo: true, desc: 'Para começar a responder rápido no WhatsApp e Instagram.' },
+      { id: 'growth', nome: 'Growth', preco: 489.9, agentes: 5, conversas: 5000, usuarios: 10, ativo: true, destaque: true, desc: 'Hub completo com Copiloto, CRM e B.I. para escalar o comercial.' },
       { id: 'enterprise', nome: 'Enterprise', preco: 0, agentes: 99, conversas: 0, usuarios: 99, ativo: true, desc: 'Sob consulta. Agentes ilimitados, integrações sob medida e SLA.' },
     ],
     subscription: { plano: 'growth', ciclo: 'mensal', status: 'ativa', desde: '01/09/2026', proxima: '05/01/2027', metodo: 'Pix', usoConversas: 1630, cartao: '' },
-    invoices: [fat(1, 'Dez/2026', 2990, 'aberta', '05/01/2027'), fat(2, 'Nov/2026', 2990, 'pago', '05/12/2026'), fat(3, 'Out/2026', 2990, 'pago', '05/11/2026'), fat(4, 'Set/2026', 2990, 'pago', '05/10/2026')],
+    invoices: [fat(1, 'Dez/2026', 489.9, 'aberta', '05/01/2027'), fat(2, 'Nov/2026', 489.9, 'pago', '05/12/2026'), fat(3, 'Out/2026', 489.9, 'pago', '05/11/2026'), fat(4, 'Set/2026', 489.9, 'pago', '05/10/2026')],
     team: [
       { id: 'u1', nome: 'Felipe', email: 'felipe@empresa.com.br', role: 'admin', status: 'ativo', ultimo: 'agora' },
       { id: 'u2', nome: 'Carla Souza', email: 'carla@empresa.com.br', role: 'vendedor', status: 'ativo', ultimo: 'há 2 h' },
@@ -52,18 +52,18 @@ export function getDefaultState() {
       { id: 't2', nome: 'Studio Rocha', resp: 'Camila Rocha', email: 'camila@studiorocha.com', plano: 'start', ciclo: 'mensal', status: 'ativa', desde: '08/2026', usuarios: 2, conversas: 980 },
       { id: 't3', nome: 'TechSul', resp: 'Marcos Silva', email: 'marcos@techsul.com', plano: 'growth', ciclo: 'semestral', status: 'atraso', desde: '05/2026', usuarios: 6, conversas: 3120 },
       { id: 't4', nome: 'Clínica Vida', resp: 'Juliana Mendes', email: 'ju@clinicavida.com', plano: 'start', ciclo: 'mensal', status: 'trial', desde: '12/2026', usuarios: 1, conversas: 140 },
-      { id: 't5', nome: 'Vila Nova Materiais', resp: 'Ana Paula', email: 'ana@vilanova.com', plano: 'enterprise', ciclo: 'anual', status: 'ativa', desde: '01/2026', usuarios: 24, conversas: 18400, valor: 7900 },
+      { id: 't5', nome: 'Vila Nova Materiais', resp: 'Ana Paula', email: 'ana@vilanova.com', plano: 'enterprise', ciclo: 'anual', status: 'ativa', desde: '01/2026', usuarios: 24, conversas: 18400, valor: 1490 },
       { id: 't6', nome: 'Moveleira Serra', resp: 'Rui Bento', email: 'rui@moveleira.com', plano: 'start', ciclo: 'mensal', status: 'bloqueada', desde: '04/2026', usuarios: 3, conversas: 0 },
     ],
     charges: [
-      { id: 'c1', tenant: 'Grupo Norte', ref: 'Anual 2026/27', valor: 28704, venc: '10/03/2026', status: 'pago', metodo: 'Cartão' },
-      { id: 'c2', tenant: 'Studio Rocha', ref: 'Dez/2026', valor: 1490, venc: '15/12/2026', status: 'pago', metodo: 'Pix' },
-      { id: 'c3', tenant: 'TechSul', ref: 'Semestre 2', valor: 16146, venc: '05/12/2026', status: 'vencida', metodo: 'Boleto' },
-      { id: 'c4', tenant: 'Vila Nova Materiais', ref: 'Dez/2026', valor: 7900, venc: '20/12/2026', status: 'aberta', metodo: 'Boleto' },
-      { id: 'c5', tenant: 'Studio Rocha', ref: 'Jan/2027', valor: 1490, venc: '15/01/2027', status: 'aberta', metodo: 'Pix' },
+      { id: 'c1', tenant: 'Grupo Norte', ref: 'Anual 2026/27', valor: 4703.04, venc: '10/03/2026', status: 'pago', metodo: 'Cartão' },
+      { id: 'c2', tenant: 'Studio Rocha', ref: 'Dez/2026', valor: 289.9, venc: '15/12/2026', status: 'pago', metodo: 'Pix' },
+      { id: 'c3', tenant: 'TechSul', ref: 'Semestre 2', valor: 2645.46, venc: '05/12/2026', status: 'vencida', metodo: 'Boleto' },
+      { id: 'c4', tenant: 'Vila Nova Materiais', ref: 'Dez/2026', valor: 1490, venc: '20/12/2026', status: 'aberta', metodo: 'Boleto' },
+      { id: 'c5', tenant: 'Studio Rocha', ref: 'Jan/2027', valor: 289.9, venc: '15/01/2027', status: 'aberta', metodo: 'Pix' },
     ],
     agents: [
-      agent({ id: 'sofia', name: 'Sofia', role: 'SDR Instagram & WhatsApp', model: 'GPT-4o', temperature: 0.4, maxTokens: 1024, tone: 'Consultivo', color: '#FF6A00', convs: 612, convRate: 13.8, avgTime: '6 s', systemPrompt: PROMPT_TEMPLATES.sdr.text, vdate: '18/12/2026 14:10', ragDocs: [{ id: 'r1', title: 'Tabela de Preços 2026', cat: 'Tabela de Preço', content: 'Start: R$ 1.490/mês | Growth: R$ 2.990/mês | Enterprise: sob consulta.' }], guardrails: { forbidden: ['prometer resultado garantido'], fallback: 'Vou confirmar com nosso especialista e já te retorno!', maxAttempts: 2, hours: '24/7', keywords: 'cancelar, advogado, gerente' } }),
+      agent({ id: 'sofia', name: 'Sofia', role: 'SDR Instagram & WhatsApp', model: 'GPT-4o', temperature: 0.4, maxTokens: 1024, tone: 'Consultivo', color: '#FF6A00', convs: 612, convRate: 13.8, avgTime: '6 s', systemPrompt: PROMPT_TEMPLATES.sdr.text, vdate: '18/12/2026 14:10', ragDocs: [{ id: 'r1', title: 'Tabela de Preços 2026', cat: 'Tabela de Preço', content: 'Start: R$ 289,90/mês | Growth: R$ 489,90/mês | Enterprise: sob consulta.' }], guardrails: { forbidden: ['prometer resultado garantido'], fallback: 'Vou confirmar com nosso especialista e já te retorno!', maxAttempts: 2, hours: '24/7', keywords: 'cancelar, advogado, gerente' } }),
       agent({ id: 'rafael', name: 'Rafael', role: 'Fechamento & Propostas B2B', model: 'Claude Sonnet', temperature: 0.3, maxTokens: 2048, tone: 'Executivo', color: '#AB4700', convs: 428, convRate: 16.2, avgTime: '9 s', systemPrompt: PROMPT_TEMPLATES.closer.text, vdate: '17/12/2026 16:40', ragDocs: [{ id: 'r2', title: 'Playbook Enterprise', cat: 'Playbook', content: 'Contratos anuais possuem 15% de desconto.' }], guardrails: { forbidden: ['desconto acima de 20%'], fallback: 'Vou validar essa condição com a diretoria.', maxAttempts: 3, hours: 'Seg-Sex 08h-20h', keywords: 'jurídico, estorno' } }),
       agent({ id: 'marina', name: 'Marina', role: 'Qualificação Inbound & Agendamentos', model: 'Gemini 2.5 Pro', temperature: 0.4, maxTokens: 1536, tone: 'Amigável', color: '#1A1A1A', convs: 365, convRate: 10.4, avgTime: '7 s', systemPrompt: PROMPT_TEMPLATES.inbound.text, vdate: '16/12/2026 11:20', guardrails: { forbidden: ['expor dados internos'], fallback: 'Estou encaminhando seu contato para nossa equipe!', maxAttempts: 2, hours: '24/7', keywords: 'urgente, humano' } }),
       agent({ id: 'lucas', name: 'Lucas', role: 'Suporte & Pós-venda / Retenção', model: 'Llama 3.3', temperature: 0.2, maxTokens: 1024, topP: 0.85, tone: 'Direto', color: '#57534E', convs: 225, convRate: 7.9, avgTime: '11 s', systemPrompt: PROMPT_TEMPLATES.support.text, vdate: '15/12/2026 09:00', ragDocs: [{ id: 'r3', title: 'FAQ Técnico', cat: 'FAQ', content: 'A reconexão do WhatsApp pode ser feita na aba Canais.' }], guardrails: { forbidden: ['pedir senha'], fallback: 'Vou abrir um chamado prioritário para você.', maxAttempts: 2, hours: '24/7', keywords: 'bug, sistema fora' } }),
@@ -106,6 +106,6 @@ export function getDefaultState() {
 // Valor total do ciclo e valor equivalente por mês (semestral -10%, anual -20%)
 export function precoCiclo(plan, ciclo) {
   const [, desc, meses] = CICLOS[ciclo] || CICLOS.mensal
-  const mes = Math.round(plan.preco * (1 - desc))
-  return { mes, total: mes * meses, meses }
+  const mes = Math.round(plan.preco * (1 - desc) * 100) / 100
+  return { mes, total: Math.round(mes * meses * 100) / 100, meses }
 }

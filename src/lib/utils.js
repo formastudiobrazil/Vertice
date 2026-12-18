@@ -1,5 +1,5 @@
 export const cx = (...a) => a.filter(Boolean).join(' ')
-export const brl = (v) => 'R$ ' + Number(v || 0).toLocaleString('pt-BR')
+export const brl = (v) => { const n = Number(v || 0); return 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) }
 export const nowBR = () => new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 export const hhmm = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
 export const uid = (p) => `${p}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`

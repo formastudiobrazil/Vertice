@@ -22,7 +22,7 @@ export default function Planos() {
           <div key={p.id} className="card p-5 space-y-3.5">
             <div className="flex justify-between items-center gap-2"><input value={p.nome} onChange={(e) => set(i, 'nome', e.target.value)} className="field font-semibold" /><Toggle on={p.ativo} labels={['ATIVO', 'OFF']} onClick={() => set(i, 'ativo', !p.ativo)} /></div>
             <div><label className="label">Descrição</label><textarea rows={2} value={p.desc} onChange={(e) => set(i, 'desc', e.target.value)} className="field text-xs" /></div>
-            <div><label className="label">Preço mensal (R$, 0 = sob consulta)</label><input type="number" value={p.preco} onChange={num(i, 'preco')} className="field tabular-nums" /></div>
+            <div><label className="label">Preço mensal (R$, 0 = sob consulta)</label><input type="number" step="0.01" value={p.preco} onChange={num(i, 'preco')} className="field tabular-nums" /></div>
             <div className="grid grid-cols-3 gap-2">
               <div><label className="label">Agentes</label><input type="number" value={p.agentes} onChange={num(i, 'agentes')} className="field tabular-nums px-2.5" /></div>
               <div><label className="label">Conversas</label><input type="number" value={p.conversas} onChange={num(i, 'conversas')} className="field tabular-nums px-2.5" /></div>
