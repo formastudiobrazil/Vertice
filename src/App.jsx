@@ -55,7 +55,7 @@ function Painel({ user, logout }) {
   return (
     <div className={cx('shell', menu && 'menu-open')}>
       <aside className="side" id="menu-lateral"><div className="side-in">
-        <button onClick={() => go('overview')} className="logo-link text-left" aria-label="Início do painel"><Logo className="h-11" /></button>
+        <button onClick={() => go('overview')} className="logo-link text-left" aria-label="Início do painel"><Logo tagline={false} className="h-[60px]" /></button>
         <div className="side-lab">Hub comercial de agentes</div>
         {TABS.map((t) => (
           <button key={t.id} onClick={() => go(t.id)} className={cx('nav', t.id === tab && 'on')}>

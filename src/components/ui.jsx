@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, X, Mail, Globe, Webhook, Database } from 'lucide-react'
-import { LOGO_FULL, LOGO_MARK } from '../assets/logo'
+import { LOGO_FULL, LOGO_MARK, LOGO_WORD } from '../assets/logo'
 import { useStore } from '../store'
 import { cx } from '../lib/utils'
 
-export function Logo({ className = 'h-10', mark = false }) {
-  return <span className={cx('inline-block text-ink dark:text-dk-text [&>svg]:h-full [&>svg]:w-auto', className)} dangerouslySetInnerHTML={{ __html: mark ? LOGO_MARK : LOGO_FULL }} />
+export function Logo({ className = 'h-10', mark = false, tagline = true }) {
+  return <span className={cx('inline-block text-ink dark:text-dk-text [&>svg]:h-full [&>svg]:w-auto', className)} dangerouslySetInnerHTML={{ __html: mark ? LOGO_MARK : tagline ? LOGO_FULL : LOGO_WORD }} />
 }
 
 export function PageHead({ title, desc, children }) {
