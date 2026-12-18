@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { LayoutGrid, Bot, MessagesSquare, KanbanSquare, Sparkles, BarChart3, Radio, Moon, Sun, RotateCcw, Download, LogOut } from 'lucide-react'
+import { LayoutGrid, Bot, MessagesSquare, KanbanSquare, Sparkles, BarChart3, Radio, Moon, Sun, RotateCcw, Download, LogOut, LifeBuoy, Inbox } from 'lucide-react'
 import { useStore } from './store'
 import { useAuth } from './auth'
 import { Footer } from './components/Footer'
@@ -13,6 +13,8 @@ import Crm from './pages/Crm'
 import Copilot from './pages/Copilot'
 import TiBi from './pages/TiBi'
 import Channels from './pages/Channels'
+import Suporte, { useTickets } from './pages/Suporte'
+import Chamados from './pages/Chamados'
 
 const TABS = [
   { id: 'overview', label: 'Visão geral', icon: LayoutGrid, C: Overview },
@@ -22,6 +24,8 @@ const TABS = [
   { id: 'copilot', label: 'Copiloto VÉRTICE', icon: Sparkles, C: Copilot },
   { id: 'tibi', label: 'T.I. e B.I.', icon: BarChart3, C: TiBi },
   { id: 'channels', label: 'Canais', icon: Radio, C: Channels },
+  { id: 'suporte', label: 'Suporte', icon: LifeBuoy, C: Suporte, bottom: true },
+  { id: 'chamados', label: 'Chamados', icon: Inbox, C: Chamados, master: true },
 ]
 const fromHash = () => { const h = location.hash.slice(1); return TABS.some((t) => t.id === h) ? h : 'overview' }
 
@@ -30,6 +34,13 @@ export default function App() {
   if (user === undefined) return <div className="min-h-screen grid place-items-center bg-page"><Logo mark className="h-10 animate-pulse" /></div>
   if (!user) return <><Login /><Toasts /></>
   return <Painel user={user} logout={logout} />
+}
+
+// Contador de chamados aguardando a equipe (só para o master)
+function ChamadosNav({ active, onClick }) {
+  const { list } = useTickets()
+  const n = (list || []).filter((t) => t.status !== 'resolvido' && t.ultimaMsgPor === 'cliente').length
+  return <button onClick={onClick} className={cx('nav', active && 'on')}><Inbox size={16} />Chamados{n > 0 && <span className="nav-bdg">{n}</span>}</button>
 }
 
 function Painel({ user, logout }) {
@@ -50,20 +61,25 @@ function Painel({ user, logout }) {
 
   const go = (id) => { if (location.hash.slice(1) !== id) location.hash = id; setTab(id); setMenu(false); window.scrollTo(0, 0) }
   const badges = { agents: state.agents.length, unread: state.conversations.reduce((s, c) => s + (c.unread || 0), 0) }
-  const Cur = TABS.find((t) => t.id === tab)
+  const Cur = TABS.find((t) => t.id === tab && (!t.master || user.master)) || TABS[0]
 
   return (
     <div className={cx('shell', menu && 'menu-open')}>
       <aside className="side" id="menu-lateral"><div className="side-in">
         <button onClick={() => go('overview')} className="logo-link text-left" aria-label="Início do painel"><Logo tagline={false} className="h-[60px]" /></button>
         <div className="side-lab">Hub comercial de agentes</div>
-        {TABS.map((t) => (
+        {TABS.filter((t) => !t.bottom && !t.master).map((t) => (
           <button key={t.id} onClick={() => go(t.id)} className={cx('nav', t.id === tab && 'on')}>
             <t.icon size={16} />{t.label}
             {t.badge && badges[t.badge] > 0 && <span className={cx('nav-bdg', t.badge === 'agents' && 'soft')}>{badges[t.badge]}</span>}
           </button>
         ))}
+        {user.master && <>
+          <div className="side-lab" style={{ padding: '18px 14px 6px' }}>Equipe FormaStudio</div>
+          <ChamadosNav active={tab === 'chamados'} onClick={() => go('chamados')} />
+        </>}
         <div style={{ flex: 1 }} />
+        <button className={cx('nav', tab === 'suporte' && 'on')} onClick={() => go('suporte')}><LifeBuoy size={16} />Suporte</button>
         <button className="nav" onClick={() => setDark(!dark)}>{dark ? <Sun size={16} /> : <Moon size={16} />}Tema {dark ? 'claro' : 'escuro'}</button>
         <button className="nav" onClick={() => { if (confirm('Restaurar os dados de exemplo? As alterações serão perdidas.')) { reset(); toast('Dados restaurados!', 'success') } }}><RotateCcw size={16} />Resetar dados</button>
         <button className="nav" onClick={() => { logout(); location.hash = '' }}><LogOut size={16} />Sair</button>
@@ -86,7 +102,7 @@ function Painel({ user, logout }) {
         </header>
 
         <main key={tab} className="main anim-in"><Cur.C go={go} dark={dark} /></main>
-        <Footer />
+        <Footer onSupport={() => go('suporte')} />
       </div>
       <Toasts />
     </div>

@@ -20,7 +20,7 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (email, senha) => {
     if (DEV) {
-      const u = { email, nome: email.split('@')[0] }
+      const u = { email, nome: email.split('@')[0], master: true }
       localStorage.setItem(KEY, 'dev'); localStorage.setItem(KEY + '_dev', JSON.stringify(u)); setUser(u)
       return
     }
@@ -40,3 +40,4 @@ export function AuthProvider({ children }) {
 }
 
 export const useAuth = () => useContext(Ctx)
+export const getToken = () => { try { return localStorage.getItem(KEY) } catch { return null } }

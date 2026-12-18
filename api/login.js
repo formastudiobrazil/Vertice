@@ -1,4 +1,4 @@
-import { checkPassword, issue, users } from './_auth.js'
+import { checkPassword, isMaster, issue, users } from './_auth.js'
 
 const ERRO = 'E-mail ou senha incorretos.'
 const tentativas = new Map() // limite simples por IP (por instância)
@@ -20,7 +20,7 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: ERRO })
     }
     tentativas.delete(ip)
-    return res.status(200).json({ token: issue(u), user: { email: u.email, nome: u.nome } })
+    return res.status(200).json({ token: issue(u), user: { email: u.email, nome: u.nome, master: isMaster(u.email) } })
   } catch (e) {
     return res.status(500).json({ error: 'Login indisponível. Confira as variáveis VERTICE_USERS e VERTICE_SECRET na Vercel.' })
   }

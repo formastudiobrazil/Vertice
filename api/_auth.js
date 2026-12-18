@@ -10,6 +10,13 @@ const TTL = 1000 * 60 * 60 * 12 // 12 horas
 const DEMO = { email: 'teste@formastudio.com.br', nome: 'Teste FormaStudio', hash: '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92' }
 const configured = () => !!String(process.env.VERTICE_USERS || '').trim()
 
+// Equipe FormaStudio (painel master de chamados): VERTICE_MASTERS=email1,email2
+// Sem VERTICE_USERS configurada, o usuário de teste é master.
+export function isMaster(email) {
+  if (!configured()) return email === DEMO.email
+  return String(process.env.VERTICE_MASTERS || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean).includes(String(email).toLowerCase())
+}
+
 export function users() {
   if (!configured()) return [DEMO]
   return String(process.env.VERTICE_USERS || '')
@@ -45,7 +52,7 @@ export function verify(token) {
   const p = JSON.parse(Buffer.from(body, 'base64url').toString())
   if (p.x < Date.now()) return null
   if (!users().some((u) => u.email === p.e)) return null // usuário removido perde acesso
-  return { email: p.e, nome: p.n }
+  return { email: p.e, nome: p.n, master: isMaster(p.e) }
 }
 
 export const bearer = (req) => (req.headers.authorization || '').replace(/^Bearer\s+/i, '')

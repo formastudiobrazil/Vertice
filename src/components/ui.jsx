@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Check, ChevronDown, X, Mail, Globe, Webhook, Database } from 'lucide-react'
 import { LOGO_FULL, LOGO_MARK, LOGO_WORD } from '../assets/logo'
 import { useStore } from '../store'
@@ -69,7 +70,7 @@ export function Modal({ open, onClose, title, children }) {
     return () => window.removeEventListener('keydown', k)
   }, [open, onClose])
   if (!open) return null
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm" onMouseDown={onClose}>
       <div className="glass leaf w-full max-w-md p-6 space-y-4 anim-pop" onMouseDown={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
@@ -78,7 +79,8 @@ export function Modal({ open, onClose, title, children }) {
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 

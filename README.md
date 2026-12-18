@@ -38,6 +38,12 @@ Sessão dura 12 horas. Remover o usuário da lista derruba o acesso dele.
 Usuário de teste: `teste@formastudio.com.br` funciona enquanto `VERTICE_USERS` não for configurada. Ao configurar, ele deixa de existir.
 Em `npm run dev` o login aceita qualquer e-mail e senha (não há /api local; use `npx vercel dev` para testar o login real).
 
+## Suporte e chamados
+- Cliente: botão **Suporte** (rodapé e menu) abre a página de chamados.
+- Equipe FormaStudio: menu **Chamados** (painel master) vê todos, responde e muda status.
+- Quem é master: `VERTICE_MASTERS=email1@formastudio.com.br,email2@...` (sem `VERTICE_USERS`, o usuário de teste é master).
+- Para os chamados ficarem salvos: Vercel > Storage > Upstash Redis > Connect ao projeto (plano grátis). Ele cria `KV_REST_API_URL` e `KV_REST_API_TOKEN` sozinho. Sem isso, os chamados ficam em memória e podem sumir.
+
 ## Estrutura
 ```
 index.html             site institucional (/)

@@ -6,7 +6,7 @@ const WaIcon = ({ size = 15 }) => (
 )
 
 // Rodapé padrão Formail: selo FormaStudio + botão de suporte
-export function Footer({ flat = false }) {
+export function Footer({ flat = false, onSupport }) {
   const [logo, setLogo] = useState(true)
   const style = flat
     ? { background: '#fff', borderTop: '1px solid #EDEDED', position: 'relative' }
@@ -24,7 +24,9 @@ export function Footer({ flat = false }) {
         )}
         <span style={{ letterSpacing: '.08em' }}>VÉRTICE É UMA TECNOLOGIA <a href="https://www.formastudio.com.br" target="_blank" rel="noopener" style={{ color: '#B84A00', fontWeight: 600, textDecoration: 'none' }}>FORMASTUDIO</a></span>
       </span>
-      <a className="wa" href={WA_URL} target="_blank" rel="noopener" aria-label="Falar com o suporte no WhatsApp"><WaIcon />Suporte</a>
+      {onSupport
+        ? <button type="button" className="ghost" onClick={onSupport} style={{ height: 32 }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="4" /><path d="m4.93 4.93 4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24" /></svg>Suporte</button>
+        : <a className="wa" href={WA_URL} target="_blank" rel="noopener" aria-label="Falar com o suporte no WhatsApp"><WaIcon />Suporte</a>}
     </footer>
   )
 }
