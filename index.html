@@ -396,5 +396,15 @@ $('mbt').addEventListener('click',()=>{const o=hd.classList.toggle('o');$('mbt')
 $('mn').addEventListener('click',e=>{if(e.target.tagName==='A'){hd.classList.remove('o');$('mbt').setAttribute('aria-expanded','false');document.body.style.overflow=''}});
 }
 </script>
+<style>
+/* Blocos no padrão Formail: cada seção é um card flutuante com canto folha */
+main>section{margin:16px;border:1px solid #EDEDED;border-radius:28px 0 28px 0;background:#FAF9F7;overflow:clip}
+main .scr{padding-top:90px;padding-bottom:90px}
+main .hero.scr{margin-top:112px;padding-top:72px;min-height:calc(100svh - 128px)}
+main .hero::before{border-radius:60px 0 60px 0}
+.wh{border-radius:28px 0 28px 0}
+main>section.cta{border-color:#FF6A00}
+@media(max-width:980px){main>section{margin:10px;border-radius:22px 0 22px 0}main .hero.scr{margin-top:88px;padding-top:48px}main .scr{padding-top:64px;padding-bottom:64px}footer{margin:10px}}
+</style>
 </body>
 </html>
