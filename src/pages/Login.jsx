@@ -3,6 +3,7 @@ import { ArrowLeft, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../auth'
 import { Logo } from '../components/ui'
 import { Footer } from '../components/Footer'
+import { BetaAviso } from '../App'
 
 // Ícones que sobem ao fundo, como na tela de login do Formail (aqui o símbolo da VÉRTICE)
 const drifts = Array.from({ length: 12 }, (_, i) => ({ left: ((i * 83) % 96) + 2, size: 20 + ((i * 7) % 20), d: -((i * 2.3) % 14), t: 13 + ((i * 3) % 9), o: 0.18 + ((i * 5) % 18) / 100 }))
@@ -33,6 +34,7 @@ export default function Login() {
       <div className="flex-1 grid place-items-center p-6 relative">
         <div className="w-full max-w-[420px] anim-in">
           <div className="flex justify-center mb-6"><a href="/" aria-label="Voltar ao site"><Logo className="h-14" /></a></div>
+          <BetaAviso className="mb-4" />
           <div className="card p-7">
             <div className="text-xl font-semibold mb-1">Entrar</div>
             <div className="text-[13px] text-muted mb-5">Acesse o hub comercial da tua empresa.</div>

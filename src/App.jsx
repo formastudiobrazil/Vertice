@@ -58,6 +58,16 @@ function ChamadosNav({ active, onClick }) {
   return <button onClick={onClick} className={cx('nav', active && 'on')}><Inbox size={16} />Chamados{n > 0 && <span className="nav-bdg">{n}</span>}</button>
 }
 
+// Aviso de versão beta em todas as telas do sistema
+export function BetaAviso({ className = '' }) {
+  return (
+    <div role="status" className={cx('leaf-md flex items-center gap-3 px-4 py-2.5 bg-brand-soft dark:bg-brand/15 border border-brand-border dark:border-brand/30 text-[#B84A00] dark:text-brand text-xs', className)}>
+      <span className="badge bg-brand text-white px-2 py-1 tracking-[0.1em] shrink-0">BETA</span>
+      <span><b className="font-semibold">Em teste beta.</b> Algumas funções ainda são simuladas e os dados podem ser apagados.</span>
+    </div>
+  )
+}
+
 function Painel({ user, logout }) {
   const { state, reset, toast } = useStore()
   const [tab, setTab] = useState(fromHash)
@@ -105,6 +115,7 @@ function Painel({ user, logout }) {
       <div className="side-bg" onClick={() => setMenu(false)} aria-hidden="true" />
 
       <div className="wrap">
+        <BetaAviso />
         <header className="bar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '14px 24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
             <button type="button" className="menu-btn" aria-label={menu ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menu} aria-controls="menu-lateral" onClick={() => setMenu((v) => !v)}>
