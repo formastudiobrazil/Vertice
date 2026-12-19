@@ -374,10 +374,13 @@ footer{background:#fff;border:1px solid #EDEDED;border-radius:20px 0 20px 0;marg
 .dgf .btn.g{background:transparent}
 .dgf.hide{display:none}
 .cl{min-height:calc(100svh - 160px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px;padding:40px 20px}
-.orb{width:150px;height:150px;position:relative;display:flex;align-items:center;justify-content:center}
-.orb .mk{width:62px;height:56px;animation:bob 1.6s ease-in-out infinite}
-.orb::before,.orb::after{content:"";position:absolute;inset:0;border-radius:44px 0 44px 0;border:2px solid var(--or);opacity:.25;animation:spin 3.2s linear infinite}
-.orb::after{inset:18px;border-radius:32px 0 32px 0;opacity:.5;animation-duration:2.2s;animation-direction:reverse}
+.orb{width:230px;height:230px;position:relative;display:flex;align-items:center;justify-content:center}
+.orb .mk{position:relative;width:84px;height:76px;animation:vbeat 2.4s ease-in-out infinite}
+.orb .vr{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orb .vr path{fill:none;stroke:var(--or);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;opacity:0;animation:vpulse 2.4s cubic-bezier(.2,.6,.3,1) infinite;animation-delay:calc(var(--k)*.22s)}
+@keyframes vpulse{0%{opacity:0;transform:scale(.9)}25%{opacity:.85}100%{opacity:0;transform:scale(1.06)}}
+@keyframes vbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.07)}24%{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){.orb .vr path{animation:none;opacity:calc(.6 - var(--k)*.09)}.orb .mk{animation:none}}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-6px)}}
 .cl h2{font-size:clamp(26px,3.4vw,38px);margin:0}
 .clb{width:min(420px,100%);height:6px;border-radius:3px;background:var(--line);overflow:hidden}.clb i{display:block;height:100%;width:0;background:var(--or);transition:width .5s var(--ease)}
@@ -396,7 +399,7 @@ footer{background:#fff;border:1px solid #EDEDED;border-radius:20px 0 20px 0;marg
 .lv{display:inline-block;font-size:13px;font-weight:600;padding:5px 12px;border-radius:var(--leafs);background:var(--ort);color:var(--or);margin-bottom:10px}
 .rs .top h3{font-size:clamp(22px,2.6vw,30px);line-height:1.2;letter-spacing:-.02em}
 .rs .top p{color:var(--mute);margin:10px 0 0;font-size:15.5px}
-.mn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.mn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .mn div{padding:22px;background:var(--s1);border:1px solid var(--line);border-radius:var(--leaf)}
 .mn small{display:block;font-size:13px;color:var(--mute)}.mn strong{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
 .mn .hl{background:var(--dk);border-color:var(--dk);color:#fff}.mn .hl small{color:rgba(255,255,255,.65)}.mn .hl strong{color:var(--or)}
@@ -480,25 +483,35 @@ $('stp').innerHTML=M.map(([i,t,d],k)=>`<div>${k===3?`<div class="pk"><svg class=
 
 /* diagnóstico comercial */
 const MKS=document.querySelector('.logo .mk').outerHTML;
+const VRS='<svg class="vr" viewBox="-11500 -11500 23000 23000" aria-hidden="true"><path style="--k:0" d="M-4259 -3099 L-4730 -2981 L-5090 -2655 L-5254 -2198 L-5183 -1718 L-2907 3701 L-2523 4171 L-2056 4533 L-1516 4784 L-1017 4866 L-629 4760 L-314 4509 L304 3133 L1138 3112 L1714 2948 L2364 2549 L2839 2037 L3089 1584 L5180 -3478 L5250 -3959 L5179 -4243 L4962 -4568 L4726 -4742 L4450 -4841 L2752 -4839 L2285 -4719 L1805 -4479 L1273 -4037 L897 -3514 L-365 -487 L-988 -1903 L-1327 -2330 L-1773 -2695 L-2223 -2933 L-2690 -3068 L-4259 -3099Z"/><path style="--k:1" d="M-4259 -4099 L-4839 -4013 L-5201 -3864 L-5527 -3646 L-5921 -3212 L-6172 -2681 L-6249 -2297 L-6249 -1905 L-6107 -1336 L-3998 3772 L-3506 4576 L-2814 5228 L-1974 5683 L-1155 5867 L-751 5840 L-361 5734 L165 5432 L454 5150 L681 4814 L974 4130 L1809 3979 L2548 3641 L3227 3116 L3743 2484 L4014 1966 L6170 -3282 L6255 -3862 L6102 -4627 L5669 -5275 L5366 -5523 L4835 -5774 L4255 -5860 L3039 -5860 L2245 -5754 L1342 -5368 L551 -4729 L8 -3972 L-464 -2868 L-1213 -3524 L-2084 -3945 L-2783 -4088 L-4259 -4099Z"/><path style="--k:2" d="M-4259 -5099 L-4844 -5042 L-5672 -4746 L-6161 -4419 L-6752 -3768 L-7129 -2972 L-7244 -2396 L-7202 -1517 L-7032 -955 L-4889 4230 L-4539 4860 L-4094 5423 L-3675 5823 L-3124 6224 L-2036 6717 L-1494 6840 L-887 6862 L-0 6666 L541 6392 L1016 6013 L1404 5547 L1675 5047 L2715 4688 L3620 4105 L4198 3542 L4659 2903 L4938 2348 L7127 -2992 L7241 -3569 L7240 -4157 L7026 -5010 L6573 -5764 L5921 -6355 L5126 -6731 L4255 -6860 L2436 -6814 L1913 -6700 L1299 -6474 L649 -6112 L24 -5616 L-441 -5108 L-855 -4479 L-1563 -4822 L-2375 -5043 L-4259 -5099Z"/><path style="--k:3" d="M-4259 -6099 L-5419 -5927 L-6143 -5628 L-6795 -5193 L-7583 -4324 L-7953 -3633 L-8181 -2883 L-8240 -1711 L-8088 -943 L-5803 4635 L-5367 5421 L-4823 6107 L-4325 6583 L-3710 7036 L-3102 7374 L-2484 7624 L-2029 7754 L-1228 7865 L-823 7860 L-25 7726 L730 7434 L1411 6997 L1990 6431 L2357 5902 L3227 5550 L4058 5032 L4783 4386 L5417 3579 L5862 2729 L8084 -2703 L8255 -3864 L8082 -5024 L7580 -6084 L6791 -6953 L5785 -7556 L4647 -7841 L2584 -7839 L1383 -7581 L663 -7277 L28 -6900 L-668 -6338 L-1204 -5755 L-1926 -5973 L-2523 -6072 L-4259 -6099Z"/><path style="--k:4" d="M-4259 -7099 L-5234 -7003 L-6171 -6719 L-7035 -6258 L-7793 -5637 L-8122 -5273 L-8414 -4880 L-8877 -4016 L-9162 -3079 L-9234 -2594 L-9235 -1614 L-9045 -653 L-6616 5255 L-6041 6201 L-5381 6970 L-4787 7496 L-4034 8010 L-3359 8357 L-2598 8637 L-1769 8821 L-1264 8865 L-758 8858 L240 8690 L1183 8326 L1622 8074 L2414 7444 L3010 6736 L3871 6340 L4653 5836 L5505 5077 L6254 4126 L6787 3111 L9042 -2414 L9232 -3375 L9255 -3865 L9158 -4840 L9039 -5315 L8873 -5777 L8411 -6640 L8119 -7034 L7426 -7726 L7032 -8018 L6168 -8480 L5230 -8764 L4745 -8836 L2487 -8834 L1132 -8552 L486 -8301 L-293 -7885 L-930 -7434 L-1520 -6902 L-2490 -7073 L-4259 -7099Z"/><path style="--k:5" d="M-2777 -8094 L-4846 -8071 L-5999 -7841 L-7086 -7392 L-7590 -7089 L-8499 -6344 L-9246 -5436 L-9548 -4931 L-9999 -3845 L-10229 -2693 L-10230 -1517 L-10002 -364 L-7511 5702 L-6808 6845 L-5881 7876 L-5188 8447 L-4483 8906 L-3703 9297 L-2823 9613 L-1906 9811 L-1301 9864 L-693 9855 L504 9655 L1636 9217 L2163 8915 L3113 8159 L3639 7561 L4421 7179 L5248 6640 L6228 5769 L7090 4674 L7711 3493 L9999 -2125 L10227 -3278 L10255 -3866 L10139 -5035 L9996 -5606 L9545 -6692 L9242 -7196 L8891 -7669 L8060 -8500 L7082 -9152 L5996 -9602 L5425 -9745 L4255 -9860 L2774 -9855 L1898 -9766 L815 -9500 L-169 -9097 L-1032 -8597 L-1823 -7990 L-2777 -8094Z"/></svg>';
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST=[
 {t:'Sobre a empresa',d:'Começa pelo básico. Isso ajuda a ajustar a leitura para a tua realidade.',f:[
 {k:'empresa',ty:'text',l:'Nome da empresa',ph:'Ex.: Distribuidora Pampa',half:1},
 {k:'nome',ty:'text',l:'Teu nome',ph:'Como a gente te chama',half:1},
+{k:'cargo',ty:'ch',l:'Teu cargo',o:['Dono ou sócio','Diretor ou gerente comercial','Vendedor','Outro']},
+{k:'email',ty:'email',l:'E-mail',ph:'voce@empresa.com.br',half:1},
+{k:'fone',ty:'tel',l:'WhatsApp',ph:'(55) 99999-9999',half:1},
 {k:'segmento',ty:'ch',l:'Segmento',o:['Indústria','Distribuidora','Varejo','Serviços B2B','Agronegócio','Outro']},
 {k:'cidade',ty:'text',l:'Cidade',ph:'Ex.: Santa Maria',opt:1}]},
 {t:'Teu time comercial',d:'Quem vende e por onde a conversa com o cliente acontece.',f:[
 {k:'time',ty:'ch',l:'Quantas pessoas vendem hoje?',o:['Só eu','2 a 3','4 a 10','Mais de 10']},
-{k:'canal',ty:'ch',l:'Onde acontece a maior parte das conversas?',o:['WhatsApp','Telefone','Presencial','E-mail']}]},
+{k:'canal',ty:'ch',l:'Onde acontece a maior parte das conversas?',o:['WhatsApp','Telefone','Presencial','E-mail']},
+{k:'fat',ty:'ch',l:'Faturamento mensal aproximado',o:['Até R$ 50 mil','R$ 50 a 200 mil','R$ 200 mil a 1 milhão','Acima de R$ 1 milhão']},
+{k:'ciclo',ty:'ch',l:'Quanto tempo leva do primeiro contato até fechar?',o:['No mesmo dia','Até 1 semana','1 a 4 semanas','Mais de um mês']}]},
 {t:'Os teus números',d:'Uma média dos últimos meses já basta. Ninguém precisa saber de cabeça, chuta perto.',f:[
 {k:'leads',ty:'num',l:'Contatos novos por mês',h:'Leads, pedidos de orçamento, empresas abordadas',ph:'Ex.: 80',half:1},
+{k:'propostas',ty:'num',l:'Propostas ou orçamentos enviados por mês',ph:'Ex.: 30',half:1},
 {k:'vendas',ty:'num',l:'Vendas fechadas por mês',ph:'Ex.: 12',half:1},
-{k:'ticket',ty:'num',l:'Ticket médio por venda',pre:'R$',ph:'Ex.: 3.500'}]},
+{k:'ticket',ty:'num',l:'Ticket médio por venda',pre:'R$',ph:'Ex.: 3.500',half:1},
+{k:'clientes',ty:'num',l:'Clientes ativos na carteira',h:'Quem comprou nos últimos 12 meses',ph:'Ex.: 150',half:1}]},
 {t:'Como a venda anda',d:'Aqui é onde a maioria das empresas perde dinheiro sem perceber.',f:[
 {k:'prosp',ty:'col',l:'Como a prospecção acontece hoje?',o:['Depende de indicação','Alguém prospecta quando sobra tempo','Tem rotina e lista definida']},
 {k:'follow',ty:'col',l:'E o follow-up com quem já demonstrou interesse?',o:['Some no meio das conversas','Depende da memória do vendedor','Tem cadência registrada']},
-{k:'resp',ty:'col',l:'Quanto tempo leva para responder um contato novo?',o:['Mais de um dia','No mesmo dia','Menos de uma hora']}]},
+{k:'resp',ty:'col',l:'Quanto tempo leva para responder um contato novo?',o:['Mais de um dia','No mesmo dia','Menos de uma hora']},
+{k:'ia',ty:'col',l:'Usa automação ou IA no atendimento?',o:['Não usa','Já testou, mas não ficou','Usa no dia a dia']},
+{k:'recompra',ty:'col',l:'E quem já comprou, volta a ser procurado?',o:['Só quando o cliente chama','De vez em quando','Tem rotina de pós-venda e recompra']}]},
 {t:'Gestão e dados',d:'Última etapa. Depois disso a VÉRTICE calcula o teu resultado.',f:[
 {k:'crm',ty:'col',l:'Onde ficam os teus clientes e negociações?',o:['Na cabeça e no WhatsApp','Numa planilha','Num CRM usado todo dia']},
 {k:'funil',ty:'col',l:'Tu enxerga os números do funil hoje?',o:['Não sei quantos estão em cada etapa','Planilha atualizada de vez em quando','Dashboard em tempo real']},
@@ -510,7 +523,7 @@ const rdr=()=>{const S=ST[cur];
 $('dgs').textContent=`Etapa ${cur+1} de ${ST.length}`;[...$('dgpb').children].forEach((x,i)=>x.classList.toggle('on',i<=cur));
 let h=`<div class="ey">${MKS}Diagnóstico comercial</div><h2>${S.t}</h2><p>${S.d}</p>`;let row=[];
 const fh=F=>{const lb=`${F.l}${F.opt?' <span class="hn" style="display:inline">(opcional)</span>':''}${F.h?`<span class="hn">${F.h}</span>`:''}`;
-if(F.ty==='text'||F.ty==='num'){const v=D[F.k]??'';return `<div class="fq" data-k="${F.k}"><label for="f_${F.k}">${lb}</label><div class="ip">${F.pre?`<em>${F.pre}</em>`:''}<input id="f_${F.k}" ${F.ty==='num'?'inputmode="numeric"':''} autocomplete="${F.k==='nome'?'given-name':F.k==='empresa'?'organization':'off'}" placeholder="${F.ph||''}" value="${esc(F.ty==='num'&&v!==''?Number(v).toLocaleString('pt-BR'):v)}"></div><div class="er">${F.ty==='num'?'Coloca um número maior que zero.':'Preenche esse campo para seguir.'}</div></div>`}
+if(F.ty==='text'||F.ty==='num'||F.ty==='email'||F.ty==='tel'){const v=F.ty==='tel'&&D[F.k]?String(D[F.k]).replace(/^(\d{2})(\d{4,5})(\d{4})$/,'($1) $2-$3'):D[F.k]??'';return `<div class="fq" data-k="${F.k}"><label for="f_${F.k}">${lb}</label><div class="ip">${F.pre?`<em>${F.pre}</em>`:''}<input id="f_${F.k}" ${F.ty==='num'?'inputmode="numeric"':F.ty==='tel'?'inputmode="tel"':F.ty==='email'?'type="email" inputmode="email"':''} autocomplete="${F.k==='nome'?'given-name':F.k==='empresa'?'organization':F.k==='email'?'email':F.k==='fone'?'tel':'off'}" placeholder="${F.ph||''}" value="${esc(F.ty==='num'&&v!==''?Number(v).toLocaleString('pt-BR'):v)}"></div><div class="er">${F.ty==='num'?'Coloca um número maior que zero.':F.ty==='email'?'Coloca um e-mail válido.':F.ty==='tel'?'Coloca o WhatsApp com DDD.':'Preenche esse campo para seguir.'}</div></div>`}
 return `<div class="fq" data-k="${F.k}"><span class="ql" id="q_${F.k}">${lb}</span><div class="chs ${F.ty==='col'?'col':''}" role="group" aria-labelledby="q_${F.k}">${F.o.map((o,i)=>`<button type="button" class="ch" aria-pressed="${D[F.k]===i}" data-v="${i}">${F.ty==='col'?'<span class="rd"></span>':''}${o}</button>`).join('')}</div><div class="er">Escolhe uma opção.</div></div>`};
 S.f.forEach(F=>{if(F.half){row.push(fh(F));if(row.length===2){h+=`<div class="fr">${row.join('')}</div>`;row=[]}}else{if(row.length){h+=`<div class="fr">${row.join('')}</div>`;row=[]}h+=fh(F)}});
 if(row.length)h+=`<div class="fr">${row.join('')}</div>`;
@@ -519,9 +532,11 @@ $('dgback').style.visibility=cur?'visible':'hidden';$('dgnext').textContent=cur=
 $('dgb').scrollTop=0;const fi=dgc.querySelector('input,.ch');if(fi&&matchMedia('(min-width:700px)').matches)fi.focus({preventScroll:true})};
 dgc.addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)return;const q=b.closest('.fq');D[q.dataset.k]=+b.dataset.v;q.classList.remove('bad');q.querySelectorAll('.ch').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 dgc.addEventListener('input',e=>{const q=e.target.closest('.fq');if(!q)return;const F=ST[cur].f.find(f=>f.k===q.dataset.k);q.classList.remove('bad');
-if(F.ty==='num'){const n=e.target.value.replace(/\D/g,'');D[F.k]=n?+n:'';e.target.value=n?(+n).toLocaleString('pt-BR'):''}else D[F.k]=e.target.value.trim()});
+if(F.ty==='num'){const n=e.target.value.replace(/\D/g,'');D[F.k]=n?+n:'';e.target.value=n?(+n).toLocaleString('pt-BR'):''}
+else if(F.ty==='tel'){const d=e.target.value.replace(/\D/g,'').slice(0,11);D[F.k]=d;e.target.value=d.length>10?d.replace(/^(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3'):d.replace(/^(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3').replace(/^(\d{2})(\d{0,4})$/,'($1) $2')}
+else D[F.k]=e.target.value.trim()});
 dgc.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();next()}});
-const valid=()=>{let ok=true,first=null;ST[cur].f.forEach(F=>{if(F.opt)return;const v=D[F.k];const bad=F.ty==='num'?!(v>0):F.ty==='text'?!v:v===undefined;
+const valid=()=>{let ok=true,first=null;ST[cur].f.forEach(F=>{if(F.opt)return;const v=D[F.k];const bad=F.ty==='num'?!(v>0):F.ty==='email'?!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v||''):F.ty==='tel'?String(v||'').length<10:F.ty==='text'?!v:v===undefined;
 const q=dgc.querySelector(`[data-k="${F.k}"]`);q.classList.toggle('bad',bad);if(bad&&!first)first=q;if(bad)ok=false});
 if(first){first.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});(first.querySelector('input')||first.querySelector('.ch')).focus({preventScroll:true})}return ok};
 const next=()=>{if(!valid())return;if(cur<ST.length-1){cur++;rdr()}else calc()};
@@ -535,39 +550,40 @@ if(new URLSearchParams(location.search).has('diagnostico'))setTimeout(open,300);
 let ctT;
 const calc=()=>{dgf.classList.add('hide');$('dgs').textContent='Calculando';
 const L=['Calculando a tua conversão atual','Avaliando prospecção e follow-up','Medindo o tempo de resposta','Estimando a receita parada no funil','Escolhendo o plano certo para começar'];
-dgc.innerHTML=`<div class="cl" aria-live="polite"><div class="orb">${MKS}</div><h2>Calculando o diagnóstico${D.empresa?` da ${esc(D.empresa)}`:''}</h2><div class="clb"><i id="clb"></i></div><ul class="cll">${L.map(t=>`<li><span class="ck">${s('chk',13)}</span>${t}</li>`).join('')}</ul></div>`;
+dgc.innerHTML=`<div class="cl" aria-live="polite"><div class="orb">${VRS}${MKS}</div><h2>Calculando o diagnóstico${D.empresa?` da ${esc(D.empresa)}`:''}</h2><div class="clb"><i id="clb"></i></div><ul class="cll">${L.map(t=>`<li><span class="ck">${s('chk',13)}</span>${t}</li>`).join('')}</ul></div>`;
 dgc.classList.remove('sl');const li=[...dgc.querySelectorAll('.cll li')];let i=0;const sp=rm?150:850;
 const tick=()=>{if(i>0)li[i-1].classList.add('ok');if(i<li.length){li[i].classList.add('go');$('clb').style.width=((i+1)/li.length*100)+'%';i++;ctT=setTimeout(tick,sp)}else ctT=setTimeout(result,rm?100:600)};
 ctT=setTimeout(tick,200)};
 const sc=v=>[15,55,90][v];
 const WA='https://wa.me/5555999545645?text=';
 const result=()=>{
-const P=[['Prospecção',sc(D.prosp)],['Follow-up',sc(D.follow)],['Atendimento',sc(D.resp)],['Gestão e dados',Math.round((sc(D.crm)+sc(D.funil)+sc(D.metas))/3)]];
+const P=[['Prospecção',sc(D.prosp)],['Follow-up',sc(D.follow)],['Atendimento',Math.round((sc(D.resp)*2+sc(D.ia))/3)],['Pós-venda',sc(D.recompra)],['Gestão e dados',Math.round((sc(D.crm)+sc(D.funil)+sc(D.metas))/3)]];
 const nota=Math.round(P.reduce((a,p)=>a+p[1],0)/P.length);
-const conv=Math.min(1,D.vendas/D.leads);let u=.08+.32*(1-nota/100);if(D.resp===0)u+=.08;
-const atual=D.vendas*D.ticket,parada=Math.round(atual*u),convP=Math.min(1,conv*(1+u));
+const conv=Math.min(1,D.vendas/D.leads);const fech=Math.min(1,D.vendas/Math.max(D.propostas,D.vendas));let u=.08+.32*(1-nota/100);if(D.resp===0)u+=.08;if(D.ciclo===3)u+=.04;
+const atual=D.vendas*D.ticket,recomp=D.recompra===2?0:Math.round(D.clientes*D.ticket*(D.recompra===0?.04:.02)),parada=Math.round(atual*u)+recomp,convP=Math.min(1,conv*(1+u));
 const lv=nota<40?['Operação no improviso','A venda hoje depende de esforço individual, não de processo. Tem muito espaço para crescer sem gastar mais com marketing.']:nota<70?['Operação em construção','Já existe alguma estrutura, mas ela ainda vaza. Os contatos chegam, só que parte deles esfria no caminho.']:['Operação estruturada','A base está montada. Agora o ganho vem de automatizar e escalar o que já funciona.'];
-const G={Prospecção:['Prospecção sem rotina','Sem lista qualificada e sem constância, o funil seca no mês em que mais precisa.'],'Follow-up':['Follow-up que se perde','Quem demonstrou interesse e não foi retomado compra do concorrente. É a receita mais fácil de recuperar.'],Atendimento:['Resposta lenta','Contato que espera esfria. Responder rápido é o que separa quem fecha de quem só orça.'],'Gestão e dados':['Funil no escuro','Sem números visíveis, ninguém sabe onde a venda trava nem o que corrigir primeiro.']};
+const G={Prospecção:['Prospecção sem rotina','Sem lista qualificada e sem constância, o funil seca no mês em que mais precisa.'],'Follow-up':['Follow-up que se perde','Quem demonstrou interesse e não foi retomado compra do concorrente. É a receita mais fácil de recuperar.'],Atendimento:['Resposta lenta','Contato que espera esfria. Responder rápido é o que separa quem fecha de quem só orça.'],'Pós-venda':['Carteira esquecida','Quem já comprou é o cliente mais barato de vender de novo. Sem rotina de recompra, essa receita fica parada.'],'Gestão e dados':['Funil no escuro','Sem números visíveis, ninguém sabe onde a venda trava nem o que corrigir primeiro.']};
 const gaps=[...P].sort((a,b)=>a[1]-b[1]).slice(0,2);
 const PLANS={
 start:{n:'Start',p:'289,90',d:'Para estruturar a prospecção e responder rápido: agentes de IA no WhatsApp e no Instagram, com o funil organizado no CRM.',i:['2 agentes de IA','WhatsApp e Instagram','CRM com funil de vendas']},
 growth:{n:'Growth',p:'489,90',d:'Para escalar a operação: Copiloto VÉRTICE, agentes de IA no atendimento e no follow-up, e o funil em dashboard.',i:['5 agentes de IA e todos os canais','Copiloto VÉRTICE','Dashboards de T.I. e B.I.']},
 enterprise:{n:'Enterprise',p:'',d:'Para uma operação do teu tamanho: agentes e conversas ilimitados, integração com o teu ERP e CRM, gerente de conta e SLA.',i:['Agentes e conversas ilimitados','Integração com ERP e CRM próprio','Gerente de conta dedicado']}};
-const key=D.time===3||D.leads>=1000?'enterprise':(D.time>=2||D.leads>=150||((D.follow===0||D.resp===0)&&D.time>=1)||nota>=70)?'growth':'start';
+const key=D.time===3||D.leads>=1000||D.fat===3?'enterprise':(D.time>=2||D.leads>=150||((D.follow===0||D.resp===0)&&D.time>=1)||nota>=70)?'growth':'start';
 const PL=PLANS[key],alt=key==='start'?PLANS.growth:key==='growth'?PLANS.start:PLANS.growth;
 const pct=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
 const who=D.nome?esc(D.nome.split(' ')[0])+', ':'';
 const C=2*Math.PI*70;
 const sum=`Diagnóstico VÉRTICE${D.empresa?' · '+D.empresa:''}\nMaturidade comercial: ${nota}/100 (${lv[0]})\nReceita parada no funil: ${brl(parada)}/mês\nConversão: ${pct(conv)} hoje, ${pct(convP)} possível\nPlano recomendado: ${PL.n}${PL.p?` (R$ ${PL.p}/mês)`:''}`;
+try{sessionStorage.setItem('vertice_diag',JSON.stringify({razao:D.empresa||'',nome:D.nome||'',email:D.email||'',fone:D.fone||'',cidade:D.cidade||''}))}catch(e){}
 const hire=WA+encodeURIComponent((key==='enterprise'?'Quero uma proposta do plano Enterprise da VÉRTICE.':`Quero contratar o plano ${PL.n} da VÉRTICE.`)+'\n\n'+sum);
 dgc.innerHTML=`<div class="rs"><div class="ey">${MKS}Resultado${D.empresa?` · ${esc(D.empresa)}`:''}</div><h2>${who}este é o teu diagnóstico.</h2><p class="mu" style="font-size:17px;margin:0 0 28px">Leitura feita a partir das tuas respostas${D.segmento!==undefined?`, para uma operação de ${ST[0].f[2].o[D.segmento].toLowerCase()}`:''}${D.cidade?` em ${esc(D.cidade)}`:''}.</p>
 <div class="top"><div class="gz"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="bg" cx="80" cy="80" r="70" fill="none" stroke-width="12"/><circle class="fg" id="gfg" cx="80" cy="80" r="70" fill="none" stroke-width="12" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div><strong id="gn">0</strong><small>de 100</small></div></div>
 <div><span class="lv">${lv[0]}</span><h3>Maturidade comercial ${nota}/100</h3><p>${lv[1]}</p></div></div>
-<div class="mn"><div class="hl"><small>Receita parada no funil</small><strong id="rpv">${brl(0)}</strong><small>por mês, estimado</small></div><div><small>Conversão atual</small><strong>${pct(conv)}</strong><small>${D.vendas} de ${D.leads} contatos</small></div><div><small>Conversão possível</small><strong>${pct(convP)}</strong><small>com processo ajustado</small></div></div>
+<div class="mn"><div class="hl"><small>Receita parada no funil</small><strong id="rpv">${brl(0)}</strong><small>por mês, estimado</small></div><div><small>Conversão atual</small><strong>${pct(conv)}</strong><small>${D.vendas} de ${D.leads} contatos</small></div><div><small>Conversão possível</small><strong>${pct(convP)}</strong><small>com processo ajustado</small></div><div><small>Propostas que viram venda</small><strong>${pct(fech)}</strong><small>${D.vendas} de ${Math.max(D.propostas,D.vendas)} propostas</small></div></div>
 <div class="rh">Nota por frente</div><div class="pl">${P.map(([n,v])=>`<div><span>${n}</span><div class="tr"><i data-w="${v}" style="background:${v<40?'#E26A2C':v<70?'#FF8A3D':'#FF6A00'}"></i></div><b>${v}</b></div>`).join('')}</div>
 <div class="rh">Onde a venda está vazando</div><div class="gp">${gaps.map(([n])=>`<div><b>${G[n][0]}</b><span>${G[n][1]}</span></div>`).join('')}</div>
 <div class="rp"><span class="wmk" aria-hidden="true">${MKS}</span><small>Plano recomendado para começar</small><h3>VÉRTICE ${PL.n}</h3><div class="pc">${PL.p?`R$ <strong>${PL.p}</strong>/mês`:'<strong>Sob consulta</strong>'}</div><p>${PL.d}</p><ul>${PL.i.map(x=>`<li>${s('chk',18)}${x}</li>`).join('')}</ul>
-<div class="ctas"><a class="btn d" href="${hire}" target="_blank" rel="noopener">${key==='enterprise'?'Falar com a equipe':`Contratar o plano ${PL.n}`}</a><a class="btn w2" href="/planos/">Ver planos e preços</a></div></div>
+<div class="ctas"><a class="btn d" href="${key==='enterprise'?hire:`/contratar/?plano=${key}`}" ${key==='enterprise'?'target="_blank" rel="noopener"':''}>${key==='enterprise'?'Falar com a equipe':`Contratar o plano ${PL.n}`}</a><a class="btn w2" href="/planos/">Ver planos e preços</a></div></div>
 <p class="alt">Também tem o plano <b>${alt.n}</b>, por R$ ${alt.p}/mês. <a href="/planos/">Compara todos os planos</a>.</p>
 <div class="ctas" style="margin-top:28px"><button class="btn g" type="button" id="cpy">Copiar resumo</button><button class="btn g" type="button" id="redo">Refazer diagnóstico</button></div>
 <p class="fn2">Estimativa feita a partir das respostas informadas, sem acesso aos teus sistemas. No diagnóstico de 20 minutos com a VÉRTICE os números são conferidos um a um.</p></div>`;
