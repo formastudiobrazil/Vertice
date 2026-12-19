@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { LayoutGrid, Bot, MessagesSquare, KanbanSquare, Sparkles, BarChart3, Radio, Moon, Sun, RotateCcw, Download, LogOut, LifeBuoy, Inbox, Users, CreditCard, UserCircle, Gauge, Building2, Tags, Wallet } from 'lucide-react'
+import { LayoutGrid, Bot, MessagesSquare, KanbanSquare, Sparkles, BarChart3, Radio, Moon, Sun, RotateCcw, Download, LogOut, LifeBuoy, Inbox, Users, CreditCard, UserCircle, Gauge, Building2, Tags, Wallet, Magnet } from 'lucide-react'
 import { useStore } from './store'
 import { useAuth } from './auth'
 import { Footer } from './components/Footer'
@@ -22,6 +22,7 @@ import MasterDash from './pages/master/MasterDash'
 import Empresas from './pages/master/Empresas'
 import Planos from './pages/master/Planos'
 import Financeiro from './pages/master/Financeiro'
+import Leads from './pages/master/Leads'
 
 const TABS = [
   { id: 'overview', label: 'Visão geral', icon: LayoutGrid, C: Overview },
@@ -36,6 +37,7 @@ const TABS = [
   { id: 'perfil', label: 'Perfil', icon: UserCircle, C: Perfil, grupo: 'conta' },
   { id: 'suporte', label: 'Suporte', icon: LifeBuoy, C: Suporte, grupo: 'base' },
   { id: 'master', label: 'Dashboard master', icon: Gauge, C: MasterDash, grupo: 'master' },
+  { id: 'leads', label: 'Leads', icon: Magnet, C: Leads, grupo: 'master' },
   { id: 'empresas', label: 'Empresas', icon: Building2, C: Empresas, grupo: 'master' },
   { id: 'planos', label: 'Planos', icon: Tags, C: Planos, grupo: 'master' },
   { id: 'financeiro', label: 'Financeiro', icon: Wallet, C: Financeiro, grupo: 'master' },

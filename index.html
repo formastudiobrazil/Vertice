@@ -574,6 +574,10 @@ const who=D.nome?esc(D.nome.split(' ')[0])+', ':'';
 const C=2*Math.PI*70;
 const sum=`Diagnóstico VÉRTICE${D.empresa?' · '+D.empresa:''}\nMaturidade comercial: ${nota}/100 (${lv[0]})\nReceita parada no funil: ${brl(parada)}/mês\nConversão: ${pct(conv)} hoje, ${pct(convP)} possível\nPlano recomendado: ${PL.n}${PL.p?` (R$ ${PL.p}/mês)`:''}`;
 try{sessionStorage.setItem('vertice_diag',JSON.stringify({razao:D.empresa||'',nome:D.nome||'',email:D.email||'',fone:D.fone||'',cidade:D.cidade||''}))}catch(e){}
+try{const lab=(st,k)=>{const F=ST[st].f.find(f=>f.k===k);return D[k]!==undefined&&F.o?F.o[D[k]]:''};
+const respostas={};ST.forEach((S,si)=>S.f.forEach(F=>{if(F.o&&D[F.k]!==undefined&&!['segmento','cargo'].includes(F.k))respostas[F.l]=F.o[D[F.k]]}));
+fetch('/api/leads',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({empresa:D.empresa,nome:D.nome,cargo:lab(0,'cargo'),email:D.email,fone:D.fone,segmento:lab(0,'segmento'),cidade:D.cidade||'',
+numeros:{leads:D.leads,propostas:D.propostas,vendas:D.vendas,ticket:D.ticket,clientes:D.clientes},respostas,nota,nivel:lv[0],parada,plano:PL.n})}).catch(()=>{})}catch(e){}
 const hire=WA+encodeURIComponent((key==='enterprise'?'Quero uma proposta do plano Enterprise da VÉRTICE.':`Quero contratar o plano ${PL.n} da VÉRTICE.`)+'\n\n'+sum);
 dgc.innerHTML=`<div class="rs"><div class="ey">${MKS}Resultado${D.empresa?` · ${esc(D.empresa)}`:''}</div><h2>${who}este é o teu diagnóstico.</h2><p class="mu" style="font-size:17px;margin:0 0 28px">Leitura feita a partir das tuas respostas${D.segmento!==undefined?`, para uma operação de ${ST[0].f[2].o[D.segmento].toLowerCase()}`:''}${D.cidade?` em ${esc(D.cidade)}`:''}.</p>
 <div class="top"><div class="gz"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="bg" cx="80" cy="80" r="70" fill="none" stroke-width="12"/><circle class="fg" id="gfg" cx="80" cy="80" r="70" fill="none" stroke-width="12" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div><strong id="gn">0</strong><small>de 100</small></div></div>

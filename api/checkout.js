@@ -34,6 +34,9 @@ export default async function handler(req, res) {
     all.push({ pedido, criadoEm: Date.now(), status: 'aguardando_pagamento', plano: b.plano, ciclo: b.ciclo, metodo: b.metodo, valor,
       empresa: { razao: String(e.razao).trim().slice(0, 160), cnpj: dg(e.cnpj), cidade: String(e.cidade || '').trim().slice(0, 80), nome: String(e.nome).trim().slice(0, 120), email, fone: dg(e.fone) } })
     await setJSON(KEY, all)
+    const leads = await getJSON('vertice:leads', [])
+    const l = leads.find((x) => x.email === email)
+    if (l) { l.checkout = { pedido, plano: b.plano, ciclo: b.ciclo, valor, em: Date.now() }; if (['novo', 'contato'].includes(l.status)) l.status = 'proposta'; l.atualizadoEm = Date.now(); await setJSON('vertice:leads', leads) }
   } catch {
     return res.status(500).json({ error: 'Não foi possível registrar o pedido agora.' })
   }
